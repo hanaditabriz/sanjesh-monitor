@@ -1,1 +1,19 @@
+name: Daily Sanjesh Summary
 
+on:
+  schedule:
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send test notification
+        run: |
+          curl \
+          -H "Title: تست گیت‌هاب" \
+          -H "Priority: default" \
+          -d "اگر این پیام را روی گوشی دیدی یعنی همه چیز درست تنظیم شده است." \
+          https://ntfy.sh/dadgostar405exam-r8x41
